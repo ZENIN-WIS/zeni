@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch Anime — AzeemAnime</title>
+  <link rel="stylesheet" href="styles/style.css" />
+  <style>
+    .anime-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 20px;
+    }
+    .anime-card {
+      width: 220px;
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ff4c4c;
+      text-align: center;
+      color: #fff;
+    }
+    .anime-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .anime-card h3 {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AzeemAnime</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="watch.html">Watch</a></li>
+        <li><a href="battle.html">Battle</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <h2>📺 Stream Anime Legally</h2>
+    <p>Support creators and watch your favorite shows on official platforms.</p>
+  </main>
+
+  <section class="anime-grid" id="animeGrid">
+    <!-- Dynamic anime cards + Naruto/Shippuden will be injected here -->
+  </section>
+
+  <footer>
+    <p>&copy; 2025 AzeemAnime. Stream responsibly. Support the industry.</p>
+  </footer>
+
+  <script>
+    const query = `
+      query ($page: Int, $perPage: Int) {
+        Page(page: $page, perPage: $perPage) {
+          media(type: ANIME, sort: POPULARITY_DESC) {
+            id
+            title {
+              romaji
+              english
+            }
+            genres
+            averageScore
+            episodes
+            coverImage {
+              large
+            }
+          }
+        }
+      }
+    `;
+
+    const variables = { page: 1, perPage: 10 };
+
+    fetch('https://graphql.anilist.co', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify({ query: query, variables: variables })
+    })
+    .then(res => res.json())
+    .then(data => {
+      const animeList = data.data.Page.media;
+      const grid = document.getElementById('animeGrid');
+
+      animeList.forEach(anime => {
+        const card = document.createElement('div');
+        card.className = 'anime-card';
+        card.innerHTML = `
+          <img src="${anime.coverImage.large}" alt="${anime.title.english || anime.title.romaji}" />
+          <h3>${anime.title.english || anime.title.romaji}</h3>
+          <p><strong>Genres:</strong> ${anime.genres.join(', ')}</p>
+          <p><strong>Score:</strong> ${anime.averageScore}</p>
+          <p><strong>Episodes:</strong> ${anime.episodes}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Add Naruto manually
+      const narutoCard = document.createElement('div');
+      narutoCard.className = 'anime-card';
+      narutoCard.innerHTML = `
+        <img src="https://cdn.myanimelist.net/images/anime/13/17405.jpg" alt="Naruto" />
+        <h3>Naruto</h3>
+        <p><strong>Genres:</strong> Action, Adventure, Ninja</p>
+        <p><strong>Score:</strong> 79</p>
+        <p><strong>Episodes:</strong> 220</p>
+      `;
+      grid.appendChild(narutoCard);
+
+      // Add Naruto Shippuden manually
+      const shippudenCard = document.createElement('div');
+      shippudenCard.className = 'anime-card';
+      shippudenCard.innerHTML = `
+        <img src="https://cdn.myanimelist.net/images/anime/5/17407.jpg" alt="Naruto Shippuden" />
+        <h3>Naruto Shippuden</h3>
+        <p><strong>Genres:</strong> Action, Adventure, Ninja</p>
+        <p><strong>Score:</strong> 87</p>
+        <p><strong>Episodes:</strong> 500</p>
+      `;
+      grid.appendChild(shippudenCard);
+    })
+    .catch(err => console.error("API Error:", err));
+  </script>
+</body>
+</html>

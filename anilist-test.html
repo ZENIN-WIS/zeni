@@ -1,0 +1,69 @@
+<body>
+  <h1>Popular Anime</h1>
+  <div id="animeGrid" style="display: flex; flex-wrap: wrap; gap: 20px;"></div>
+
+  <script>
+    const query = `
+      query ($page: Int, $perPage: Int) {
+        Page(page: $page, perPage: $perPage) {
+          media(type: ANIME, sort: POPULARITY_DESC) {
+            id
+            title {
+              romaji
+              english
+            }
+            genres
+            averageScore
+            episodes
+            coverImage {
+              large
+            }
+          }
+        }
+      }
+    `;
+
+    const variables = {
+      page: 1,
+      perPage: 10
+    };
+
+    fetch('https://graphql.anilist.co', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify({
+        query: query,
+        variables: variables
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      const animeList = data.data.Page.media;
+      const grid = document.getElementById('animeGrid');
+
+      animeList.forEach(anime => {
+        const card = document.createElement('div');
+        card.style.width = '200px';
+        card.style.background = '#1c1c1c';
+        card.style.color = '#fff';
+        card.style.padding = '10px';
+        card.style.borderRadius = '10px';
+        card.style.boxShadow = '0 0 10px #ff4c4c';
+
+        card.innerHTML = `
+          <img src="${anime.coverImage.large}" style="width:100%; border-radius:8px;" />
+          <h3>${anime.title.english || anime.title.romaji}</h3>
+          <p><strong>Genres:</strong> ${anime.genres.join(', ')}</p>
+          <p><strong>Score:</strong> ${anime.averageScore}</p>
+          <p><strong>Episodes:</strong> ${anime.episodes}</p>
+        `;
+
+        grid.appendChild(card);
+      });
+    })
+    .catch(err => console.error("API Error:", err));
+  </script>
+</body>

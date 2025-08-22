@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AzeemAnime Dashboard</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+<body>
+  <header>
+    <h1>Welcome to AzeemAnime</h1>
+    <p id="welcomeText">Choose your mode to begin</p>
+  </header>
+
+  <!-- Auth Buttons -->
+  <section class="auth">
+    <button onclick="signUp()">Sign Up</button>
+    <button onclick="logIn()">Log In</button>
+    <button onclick="continueAsGuest()">Continue as Guest</button>
+  </section>
+
+  <!-- Quiz Section -->
+  <section class="quiz">
+    <h2>🧠 Anime Quiz</h2>
+    <button onclick="startQuiz()">Start Quiz</button>
+  </section>
+
+  <!-- Trending Anime -->
+  <section class="trending">
+    <h2>🔥 Trending Anime Right Now</h2>
+    <ul id="trendingAnimeList">
+      <li><strong>Dandadan</strong> – Ghosts, aliens, chaos</li>
+      <li><strong>Bleach: TYBW</strong> – Ichigo returns</li>
+      <li><strong>Blue Lock</strong> – Football meets battle royale</li>
+      <li><strong>Blue Exorcist</strong> – Son of Satan, season 4</li>
+      <li><strong>Lord of Mysteries</strong> – New fantasy thriller</li>
+    </ul>
+  </section>
+
+  <!-- ✅ Watchlist Section -->
+  <section class="watchlist">
+    <h2>📺 Your Watchlist</h2>
+    <div class="anime-grid" id="dashboardWatchlist">
+      <!-- Cards will be injected by dashboard.js -->
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="scripts/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Quiz — AzeemAnime</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <header>
+    <h1>AzeemAnime</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="watch.html">Watch</a></li>
+        <li><a href="battle.html">Battle</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <h2>🧠 Which Anime Character Are You?</h2>
+    <p>Answer a few questions to find your anime alter ego!</p>
+    <form id="quizForm">
+<form id="quizForm">
+  <div class="anime-card">
+    <h3>1. What's your fighting style?</h3>
+    <label><input type="radio" name="q1" value="power"> Brute Strength</label><br />
+    <label><input type="radio" name="q1" value="speed"> Speed & Agility</label><br />
+    <label><input type="radio" name="q1" value="magic"> Magic & Strategy</label>
+  </div>
+
+  <div class="anime-card">
+    <h3>2. What's your vibe?</h3>
+    <label><input type="radio" name="q2" value="calm"> Calm & Collected</label><br />
+    <label><input type="radio" name="q2" value="chaotic"> Chaotic & Wild</label><br />
+    <label><input type="radio" name="q2" value="loyal"> Loyal & Protective</label>
+  </div>
+
+  <div class="anime-card">
+    <h3>3. What's your signature accessory?</h3>
+    <label><input type="radio" name="q3" value="sword"> A Legendary Sword</label><br />
+    <label><input type="radio" name="q3" value="cloak"> A Mysterious Cloak</label><br />
+    <label><input type="radio" name="q3" value="headband"> A Symbolic Headband</label>
+  </div>
+
+  <div class="anime-card">
+    <h3>4. What's your biggest strength?</h3>
+    <label><input type="radio" name="q4" value="intellect"> Intelligence</label><br />
+    <label><input type="radio" name="q4" value="willpower"> Willpower</label><br />
+    <label><input type="radio" name="q4" value="compassion"> Compassion</label>
+  </div>
+
+  <div class="anime-card">
+    <h3>5. What's your ideal team role?</h3>
+    <label><input type="radio" name="q5" value="leader"> The Leader</label><br />
+    <label><input type="radio" name="q5" value="strategist"> The Strategist</label><br />
+    <label><input type="radio" name="q5" value="wildcard"> The Wildcard</label>
+  </div>
+
+  <button type="submit" id="submitQuiz">Reveal My Character</button>
+</form>
+
+    </form>
+
+    <div id="quizResult" class="anime-card" style="display:none;">
+      <h3>You are...</h3>
+      <p id="resultText"></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 AzeemAnime. Quizzes for fans, by fans.</p>
+  </footer>
+
+  <script src="scripts/quiz.js"></script>
+</body>
+</html>

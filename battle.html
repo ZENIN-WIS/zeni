@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Battle Arena</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Anime Battle Arena</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="watch.html">Watch</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="battle.html">Battle</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <h2>Prepare for Battle!</h2>
+
+    <!-- Character Selection -->
+    <section class="character-select">
+      <h3>Choose Your Fighter</h3>
+      <div class="card-container">
+        <div class="char-card" onclick="selectCharacter('Gojo')">
+          <img src="assets/gojo.png" alt="Gojo">
+          <h4>Gojo Satoru</h4>
+          <p>Attack: 95 | Defense: 80 | Special: Limitless Void</p>
+        </div>
+        <div class="char-card" onclick="selectCharacter('Levi')">
+          <img src="assets/levi.png" alt="Levi">
+          <h4>Levi Ackerman</h4>
+          <p>Attack: 90 | Defense: 85 | Special: Omni-Directional Slash</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voting System -->
+    <section class="battle-vote">
+      <h3>Who Wins?</h3>
+      <button onclick="vote('Gojo')">Gojo</button>
+      <button onclick="vote('Levi')">Levi</button>
+      <div class="results">
+        <p>Gojo: <span id="gojoVotes">0</span></p>
+        <p>Levi: <span id="leviVotes">0</span></p>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="leaderboard">
+      <h3>Top Fighters</h3>
+      <ul id="leaderboardList"></ul>
+    </section>
+
+    <!-- HP Bar + Attack -->
+    <section class="battle-action">
+      <h3>Battle Simulation</h3>
+      <button id="attackBtn" onclick="attack()">Attack!</button>
+      <div class="hp-wrapper">
+        <p>Enemy HP</p>
+        <div class="hp-bar" id="enemyHPBar"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 AzeemAnime. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts/battle.js"></script>
+</body>
+</html>
